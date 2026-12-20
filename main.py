@@ -1,26 +1,29 @@
-import os
+"""Collect report data and build all four artifacts."""
+
+from pathlib import Path
+import subprocess
 import sys
 
-os.system(
-    f'"{sys.executable}" input_builder.py'
+ROOT = Path(__file__).resolve().parent
+BUILDERS = (
+    "input_builder.py",
+    "chart_generator.py",
+    "docx_builder.py",
+    "xlsx_builder.py",
+    "pptx_builder.py",
 )
 
-os.system(
-    f'"{sys.executable}" chart_generator.py'
-)
 
-os.system(
-    f'"{sys.executable}" docx_builder.py'
-)
+def main():
+    (ROOT / "output").mkdir(exist_ok=True)
+    for builder in BUILDERS:
+        subprocess.run(
+            [sys.executable, str(ROOT / "builders" / builder)],
+            cwd=ROOT,
+            check=True,
+        )
+    print("\nAll artifacts generated successfully.")
 
-os.system(
-    f'"{sys.executable}" xlsx_builder.py'
-)
 
-os.system(
-    f'"{sys.executable}" pptx_builder.py'
-)
-
-print(
-    "\nAll Artifacts Generated Successfully!"
-)
+if __name__ == "__main__":
+    main()

@@ -27,11 +27,11 @@ sizes = [approved, review, rejected]
 
 plt.figure(figsize=(6, 6))
 
-plt.pie(
-    sizes,
-    labels=labels,
-    autopct="%1.1f%%"
-)
+if sum(sizes):
+    plt.pie(sizes, labels=labels, autopct="%1.1f%%")
+else:
+    plt.text(0.5, 0.5, "No categorized findings", ha="center", va="center")
+    plt.axis("off")
 
 plt.title("Approval Status Distribution")
 
